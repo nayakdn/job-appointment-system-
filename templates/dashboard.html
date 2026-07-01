@@ -1,0 +1,244 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Intake Console | HireStream Enterprise</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+
+    <nav class="bg-white/90 backdrop-blur-md border-b border-slate-200/60 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex justify-between items-center">
+            <div class="flex items-center space-x-3 group">
+                <div class="h-10 w-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white font-black text-xl shadow-md shadow-indigo-200">
+                    H
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xl font-extrabold text-slate-900 tracking-tight leading-none">HireStream</span>
+                    <span class="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-1">Enterprise System</span>
+                </div>
+            </div>
+            <div class="flex items-center space-x-6">
+                <div class="text-right hidden sm:block">
+                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Active Secure Node</p>
+                    <p class="text-sm font-semibold text-slate-700">{{ user.email }}</p>
+                </div>
+                <a href="/dashboard" class="text-sm font-semibold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/80 rounded-xl px-4 py-2.5 transition-all">
+                    Exit to Dashboard
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-1 bg-slate-50/50 py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <nav class="flex mb-8 text-[11px] font-bold uppercase tracking-wider text-slate-400 space-x-2">
+                <a href="/dashboard" class="hover:text-indigo-600 transition-colors">Console Workspace</a>
+                <span>/</span>
+                <span class="text-slate-600">Intake Processing Terminal</span>
+            </nav>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <div class="lg:col-span-4 space-y-6">
+                    
+                    <div class="bg-slate-900 text-white p-6 rounded-3xl border border-slate-800 shadow-xl space-y-4">
+                        <span class="inline-flex items-center px-2.5 py-0.5 text-[10px] font-bold rounded-md bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 uppercase tracking-widest">
+                            System Policy
+                        </span>
+                        <h3 class="text-xl font-black tracking-tight text-white">Data Intake Integrity</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Every scheduled appointment allocates an asynchronous database thread entry. Please ensure chosen fields line up strictly with valid corporate requirements to clear automatic system screening.
+                        </p>
+                        <hr class="border-slate-800">
+                        <div class="space-y-3 text-xs font-semibold text-slate-300">
+                            <div class="flex items-center space-x-2.5">
+                                <span class="text-emerald-400 font-extrabold text-sm">✓</span>
+                                <span>Bcrypt-encrypted access parameters</span>
+                            </div>
+                            <div class="flex items-center space-x-2.5">
+                                <span class="text-emerald-400 font-extrabold text-sm">✓</span>
+                                <span>Automatic cookie session timeout</span>
+                            </div>
+                            <div class="flex items-center space-x-2.5">
+                                <span class="text-emerald-400 font-extrabold text-sm">✓</span>
+                                <span>Type-safe schema field parsing</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-xs space-y-4">
+                        <div>
+                            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Pipeline Allocation Visual</h4>
+                            <p class="text-[11px] text-slate-400 mt-0.5">Automated queue load balancing active.</p>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=600&q=80" 
+                             alt="Enterprise Workspace Systems Engineering Telemetry Metrics" 
+                             class="rounded-2xl object-cover h-40 w-full border border-slate-100 shadow-xs brightness-95">
+                    </div>
+
+                </div>
+
+                <div class="lg:col-span-8 bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
+                    
+                    <div class="p-6 sm:p-8 border-b border-slate-100 bg-slate-50/50">
+                        <h2 class="text-2xl font-black text-slate-900 tracking-tight">Initialize Appointment Pipeline</h2>
+                        <p class="text-xs text-slate-400 mt-1">Populate the variables below. Inputs are sanitized and parsed before database execution loops start.</p>
+                    </div>
+
+                    <form action="/appointments/book" method="POST" enctype="multipart/form-data" class="p-6 sm:p-8 space-y-6">
+                        
+                        <div class="space-y-1.5">
+                            <label for="job_title" class="block text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                Target Corporate Profile / Requisition Code
+                            </label>
+                            <input type="text" id="job_title" name="job_title" required 
+                                placeholder="e.g. Lead Distributed Systems Engineer"
+                                class="w-full rounded-xl border border-slate-200 bg-slate-50/30 px-4 py-3.5 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-500 transition-all placeholder:text-slate-400 text-slate-900 font-semibold">
+                            <p class="text-[11px] text-slate-400">Must reflect an active corporate position listed inside the company index system.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            
+                            <div class="space-y-1.5">
+                                <label for="appointment_date" class="block text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                    Preferred Schedule Timestamp
+                                </label>
+                                <input type="datetime-local" id="appointment_date" name="appointment_date" required
+                                    class="w-full rounded-xl border border-slate-200 bg-slate-50/30 px-4 py-3.5 text-sm text-slate-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-500 transition-all font-medium">
+                                <p class="text-[11px] text-slate-400">Dates are parsed against internal timezone constraints.</p>
+                            </div>
+
+                            <div class="space-y-1.5">
+                                <label for="routing_scope" class="block text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                    Evaluator Engineering Division
+                                </label>
+                                <select id="routing_scope" class="w-full rounded-xl border border-slate-200 bg-slate-50/30 px-4 py-3.5 text-sm text-slate-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-500 transition-all font-medium">
+                                    <option>Core Platform Architecture Group (Default)</option>
+                                    <option>Cloud Infrastructure Optimization Systems</option>
+                                    <option>Cybersecurity Threat Mitigation Operations</option>
+                                </select>
+                                <p class="text-[11px] text-slate-400">Directs data parsing down specific department paths.</p>
+                            </div>
+
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                Supporting Verification Asset (Curriculum Vitae / Resume File)
+                            </label>
+                            <div id="drop-zone" class="border-2 border-slate-200 border-dashed rounded-2xl p-8 text-center bg-slate-50/30 hover:border-indigo-400 hover:bg-slate-50/50 transition-all relative group cursor-pointer">
+                                <div class="space-y-3 max-w-sm mx-auto">
+                                    <div class="mx-auto h-12 w-12 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600 group-hover:scale-110 transition-transform">
+                                        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="text-sm">
+                                        <label for="resume" class="cursor-pointer font-bold text-indigo-600 hover:text-indigo-700 focus-within:outline-none">
+                                            <span>Click to open native file explorer</span>
+                                            <input id="resume" name="resume" type="file" required class="sr-only">
+                                        </label>
+                                        <p class="text-xs text-slate-400 mt-1">or drag and drop your binary asset stream directly onto this pane</p>
+                                    </div>
+                                    
+                                    <div id="file-meta-badge" class="hidden inline-flex items-center space-x-1.5 px-3 py-1 rounded-md text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-100 mx-auto transition-all animate-fade-in">
+                                        <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                                        <span id="file-name-string">File_Linked.pdf</span>
+                                    </div>
+                                    
+                                    <p class="text-[10px] text-slate-400" id="file-size-spec">Strict PDF payload validation enforced (Limit 10MB)</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <div class="flex items-center space-x-2 text-xs font-bold text-slate-400">
+                                <svg class="h-4 w-4 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                                </svg>
+                                <span>SSL Connection Encryption Verified</span>
+                            </div>
+                            
+                            <div class="flex items-center space-x-4 w-full sm:w-auto">
+                                <a href="/dashboard" class="w-full sm:w-auto text-center px-5 py-3 text-sm font-bold text-slate-400 hover:text-slate-700 transition-colors">
+                                    Discard Session Changes
+                                </a>
+                                <button type="submit" class="w-full sm:w-auto px-8 py-3 bg-indigo-600 text-white font-bold rounded-xl shadow-lg shadow-indigo-100 hover:bg-indigo-700 hover:shadow-xl transition-all duration-150 text-sm cursor-pointer">
+                                    Submit Request Pipeline
+                                </button>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center space-y-3 sm:space-y-0">
+            <p>&copy; 2026 HireStream Networks Inc. All core data structures encrypted at rest.</p>
+            <div class="flex space-x-6 text-[11px]">
+                <a href="#" class="hover:text-white transition-colors">Security Specification Manifest</a>
+                <a href="#" class="hover:text-white transition-colors">Enterprise Operational Status</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const fileInput = document.getElementById('resume');
+        const dropZone = document.getElementById('drop-zone');
+        const metaBadge = document.getElementById('file-meta-badge');
+        const nameString = document.getElementById('file-name-string');
+        const sizeSpec = document.getElementById('file-size-spec');
+
+        if (fileInput) {
+            fileInput.addEventListener('change', (e) => {
+                updateFilePayloadView(e.target.files);
+            });
+        }
+
+        // Prevent browser defaults and toggle styles during hover drag states
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropZone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                dropZone.classList.add('border-indigo-500', 'bg-indigo-50/40');
+            }, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, (e) => {
+                e.preventDefault();
+                dropZone.classList.remove('border-indigo-500', 'bg-indigo-50/40');
+            }, false);
+        });
+
+        // Intercept dropped files and pass down into inner variable slots
+        dropZone.addEventListener('drop', (e) => {
+            const transferData = e.dataTransfer;
+            const targetFiles = transferData.files;
+            fileInput.files = targetFiles; 
+            updateFilePayloadView(targetFiles);
+        });
+
+        function updateFilePayloadView(files) {
+            if (files.length > 0) {
+                const targetFile = files[0];
+                nameString.textContent = targetFile.name;
+                sizeSpec.textContent = "Calculated Binary Payload Size: " + (targetFile.size / (1024 * 1024)).toFixed(2) + " MB";
+                metaBadge.classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+</html>

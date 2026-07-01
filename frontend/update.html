@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Pipeline Allocation | HireStream Enterprise</title>
+    <!-- Tailwind CSS v4 Engine -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Premium Global Typography Profile -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
+
+    <!-- Global Header Navigation Banner -->
+    <nav class="bg-white/90 backdrop-blur-md border-b border-slate-200/60 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex justify-between items-center">
+            <div class="flex items-center space-x-3 group">
+                <div class="h-10 w-10 bg-gradient-to-br from-indigo-500 to-indigo-700 rounded-xl flex items-center justify-center text-white font-black text-xl shadow-md shadow-indigo-200">
+                    H
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xl font-extrabold text-slate-900 tracking-tight leading-none">HireStream</span>
+                    <span class="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-1.5">Modification Terminal</span>
+                </div>
+            </div>
+            <div class="flex items-center space-x-6">
+                <div class="text-right hidden sm:block">
+                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Active Token Holder</p>
+                    <p class="text-sm font-semibold text-slate-700">{{ user.email }}</p>
+                </div>
+                <a href="/dashboard" class="text-sm font-semibold text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-xl px-4 py-2.5 transition-all">
+                    Discard & Exit
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Workspace Container Block -->
+    <main class="flex-1 bg-slate-50/50 py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Breadcrumb Navigation Map Link -->
+            <nav class="flex mb-8 text-[11px] font-bold uppercase tracking-wider text-slate-400 space-x-2">
+                <a href="/dashboard" class="hover:text-indigo-600 transition-colors">Console Workspace</a>
+                <span>/</span>
+                <span class="text-slate-600">Modify Stream Allocation</span>
+            </nav>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Left Column Pane: Telemetry Logs and Visual Context -->
+                <div class="lg:col-span-4 space-y-6">
+                    
+                    <!-- Alert Status Informational Window -->
+                    <div class="bg-slate-900 text-white p-6 rounded-3xl border border-slate-800 shadow-xl space-y-4">
+                        <span class="inline-flex items-center px-2.5 py-0.5 text-[10px] font-bold rounded-md bg-amber-500/10 text-amber-400 border border-amber-500/20 uppercase tracking-widest">
+                            Mutation Guard
+                        </span>
+                        <h3 class="text-xl font-black tracking-tight text-white">Schema Mutation Notice</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            You are modifying an existing live system entry (Reference: <strong class="text-slate-200">ID_{{ appointment.id }}</strong>). Altering these properties shifts your placement within active assessment metrics pipelines.
+                        </p>
+                        <hr class="border-slate-800">
+                        <div class="space-y-2 text-[11px] font-bold text-slate-400 uppercase tracking-wide">
+                            <p>Original Submitter: <span class="text-indigo-400 font-mono">USR_{{ appointment.user_id }}</span></p>
+                            <p>Current Standing: <span class="text-amber-400">{{ appointment.status }}</span></p>
+                        </div>
+                    </div>
+
+                    <!-- Visual Accent Telemetry Card -->
+                    <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-2xs space-y-4">
+                        <div>
+                            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Pipeline Clock Optimization</h4>
+                            <p class="text-[11px] text-slate-400 mt-0.5">Asynchronous scheduler evaluation active.</p>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=600&q=80" 
+                             alt="Professional Scheduling Grid Architecture Telemetry Map" 
+                             class="rounded-2xl object-cover h-36 w-full filter brightness-95 shadow-2xs">
+                    </div>
+
+                </div>
+
+                <!-- Right Column Pane: Active Record Payload Re-Submission Form -->
+                <div class="lg:col-span-8 bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden">
+                    
+                    <div class="p-6 sm:p-8 border-b border-slate-100 bg-slate-50/50">
+                        <h2 class="text-2xl font-black text-slate-900 tracking-tight">Update System Parameters</h2>
+                        <p class="text-xs text-slate-400 mt-1">Modify the active matrix variables. Changes will overwrite current relational storage values instantly upon submission execution.</p>
+                    </div>
+
+                    <!-- Core Overwrite Request Form -->
+                    <form action="/appointments/update/{{ appointment.id }}" method="POST" enctype="multipart/form-data" class="p-6 sm:p-8 space-y-6">
+                        
+                        <!-- Input 1: Overwrite Target Job Title -->
+                        <div class="space-y-1.5">
+                            <label for="job_title" class="block text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                Assigned Requisition Profile
+                            </label>
+                            <input type="text" id="job_title" name="job_title" required 
+                                value="{{ appointment.job_title }}"
+                                placeholder="e.g. Principal Distributed Solutions Architect"
+                                class="w-full rounded-xl border border-slate-200 bg-slate-50/30 px-4 py-3.5 text-sm font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-500 transition-all">
+                        </div>
+
+                        <!-- Input 2: Overwrite Target Scheduling DateTime stamp -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            
+                            <div class="space-y-1.5">
+                                <label for="appointment_date" class="block text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                    Rescheduled Allocation Timestamp
+                                </label>
+                                <!-- Preloaded value parsed from backend string injection -->
+                                <input type="datetime-local" id="appointment_date" name="appointment_date" required
+                                    value="{{ appointment.appointment_date.strftime('%Y-%m-%dT%H:%M') }}"
+                                    class="w-full rounded-xl border border-slate-200 bg-slate-50/30 px-4 py-3.5 text-sm text-slate-700 font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-500 transition-all">
+                            </div>
+
+                            <div class="space-y-1.5">
+                                <label for="status_scope" class="block text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                    Process Status Badge Override
+                                </label>
+                                <select id="status_scope" name="status" {% if user.role != 'admin' %}disabled{% endif %}
+                                    class="w-full rounded-xl border border-slate-200 bg-slate-50/30 px-4 py-3.5 text-sm font-semibold text-slate-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-500 transition-all disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed">
+                                    <option value="scheduled" {% if appointment.status == 'scheduled' %}selected{% endif %}>Confirmed Queue</option>
+                                    <option value="completed" {% if appointment.status == 'completed' %}selected{% endif %}>Completed / Evaluated</option>
+                                    <option value="cancelled" {% if appointment.status == 'cancelled' %}selected{% endif %}>Terminated / Cancelled</option>
+                                </select>
+                                <p class="text-[10px] text-slate-400">{% if user.role != 'admin' %}* Restricted field. Privilege tier escalation required to modify status strings.{% else %}Administrative record overriding privilege verified.{% endif %}</p>
+                            </div>
+
+                        </div>
+
+                        <!-- Input 3: Asset Amendment Upload Field Dropzone -->
+                        <div class="space-y-1.5">
+                            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider">
+                                Amend Document Verification Asset (Optional)
+                            </label>
+                            <div id="drop-zone" class="border-2 border-slate-200 border-dashed rounded-2xl p-6 text-center bg-slate-50/20 hover:border-indigo-400 hover:bg-slate-50/50 transition-all cursor-pointer relative group">
+                                <div class="space-y-2 max-w-sm mx-auto">
+                                    <svg class="mx-auto h-7 w-7 text-slate-300 group-hover:text-indigo-500 transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                                    <div class="text-xs font-medium">
+                                        <label for="resume" class="cursor-pointer font-bold text-indigo-600 block">
+                                            <span>Upload replacement asset mapping</span>
+                                            <input id="resume" name="resume" type="file" class="sr-only">
+                                        </label>
+                                    </div>
+                                    <p class="text-[10px] text-slate-400" id="file-name-display">Leave blank to retain current file path context data: <span class="font-mono text-indigo-600/80">{{ appointment.resume_path }}</span></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submission Logic Action Bars -->
+                        <div class="pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <div class="flex items-center space-x-2 text-xs font-bold text-slate-400">
+                                <svg class="h-4 w-4 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                                <span>SSL Transaction Safety Verified</span>
+                            </div>
+                            
+                            <div class="flex items-center space-x-4 w-full sm:w-auto">
+                                <a href="/dashboard" class="w-full sm:w-auto text-center px-5 py-3 text-sm font-bold text-slate-400 hover:text-slate-700 transition-colors">
+                                    Abort Overseer Sync
+                                </a>
+                                <button type="submit" class="w-full sm:w-auto px-8 py-3 bg-indigo-600 text-white font-extrabold rounded-xl shadow-lg shadow-indigo-100 hover:bg-indigo-700 hover:shadow-xl transition-all duration-150 text-sm cursor-pointer">
+                                    Commit Mutations
+                                </button>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Global Layout System Footer Frame -->
+    <footer class="bg-slate-900 text-slate-400 py-6 border-t border-slate-800 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center space-y-3 sm:space-y-0 font-medium">
+            <p>&copy; 2026 HireStream Production Environment Cloud Clusters. All operations recorded.</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Dropzone Display Update Script -->
+    <script>
+        const fileInput = document.getElementById('resume');
+        const fileNameDisplay = document.getElementById('file-name-display');
+        const dropZone = document.getElementById('drop-zone');
+
+        if(fileInput && fileNameDisplay) {
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files.length > 0) {
+                    fileNameDisplay.textContent = "Replacement Queued: " + e.target.files[0].name;
+                    fileNameDisplay.className = "text-xs text-indigo-600 font-bold mt-1 animate-pulse";
+                }
+            });
+        }
+
+        ['dragenter', 'dragover'].forEach(name => {
+            dropZone.addEventListener(name, (e) => { e.preventDefault(); dropZone.classList.add('border-indigo-500', 'bg-indigo-50/30'); }, false);
+        });
+        ['dragleave', 'drop'].forEach(name => {
+            dropZone.addEventListener(name, (e) => { e.preventDefault(); dropZone.classList.remove('border-indigo-500', 'bg-indigo-50/30'); }, false);
+        });
+        dropZone.addEventListener('drop', (e) => {
+            const files = e.dataTransfer.files;
+            fileInput.files = files;
+            if (files.length > 0) {
+                fileNameDisplay.textContent = "Replacement Dragged: " + files[0].name;
+                fileNameDisplay.className = "text-xs text-indigo-600 font-bold mt-1 animate-pulse";
+            }
+        });
+    </script>
+</body>
+</html>
